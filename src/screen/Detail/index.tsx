@@ -5,7 +5,7 @@ import styles from "./Detail.styles";
 import useCustom from "./Detail.hooks";
 
 type ParamList = {
-  Detail: { movieId: number };
+  Detail: { movieId: string };
 };
 
 const Detail = ({ route }: { route: RouteProp<ParamList, "Detail"> }) => {
@@ -21,29 +21,37 @@ const Detail = ({ route }: { route: RouteProp<ParamList, "Detail"> }) => {
       <Image
         resizeMode="contain"
         style={styles.image}
-        source={{ uri: data.movieData?.poster }}
+        source={{ uri: data.movieData?.Poster }}
       />
       <View style={styles.flexContainer}>
         <Text style={styles.boldText}>Title: </Text>
-        <Text>{data.movieData.title}</Text>
+        <Text>{data.movieData.Title}</Text>
       </View>
       <View style={styles.flexContainer}>
         <Text style={styles.boldText}>Genre: </Text>
-        <Text>{data.movieData.genre}</Text>
+        <Text>{data.movieData.Genre}</Text>
       </View>
       <View style={styles.flexContainer}>
         <Text style={styles.boldText}>Year: </Text>
-        <Text>{data.movieData.year}</Text>
+        <Text>{data.movieData.Year}</Text>
       </View>
       <View style={styles.flexContainer}>
         <Text style={styles.boldText}>Director: </Text>
-        <Text>{data.movieData.director}</Text>
+        <Text>{data.movieData.Director}</Text>
       </View>
       <View style={styles.flexContainer}>
         <Text style={styles.boldText}>Plot: </Text>
-        <Text>{data.movieData.plot}</Text>
+        <Text>{data.movieData.Plot}</Text>
       </View>
-      <Text style={styles.boldText}>Rating: {data.movieData.rating}</Text>
+      <Text style={styles.boldText}>Rating: </Text>
+      <ScrollView horizontal>
+        {data.movieData.Ratings.map((item) => (
+          <View style={styles.ratingBadge} key={item.Source}>
+            <Text style={styles.ratingText}>{item.Source}</Text>
+            <Text style={styles.ratingText}>{item.Value}</Text>
+          </View>
+        ))}
+      </ScrollView>
     </ScrollView>
   );
 };

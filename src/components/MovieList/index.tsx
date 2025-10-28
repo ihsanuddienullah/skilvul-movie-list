@@ -10,11 +10,11 @@ const MovieList = () => {
     <View style={styles.container}>
       <FlatList
         data={data.moviesData}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={(item) => item.imdbID}
         renderItem={({ item }) => (
           <MovieItem
-            title={item.title}
-            image={item.poster}
+            title={item.Title}
+            image={item.Poster}
             onPress={() => methods.handleClickMovie(item)}
           />
         )}

@@ -7,7 +7,7 @@ import Detail from "./src/screen/Detail";
 export type RootStackParamList = {
   Home: undefined;
   Detail: { 
-    movieId: number
+    movieId: string
    };
 };
 

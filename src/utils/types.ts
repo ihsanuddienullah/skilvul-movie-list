@@ -1,14 +1,31 @@
-export interface IMovie {
-  id: number;
-  title: string;
-  year: number;
-  genre: string[];
-  director: string;
-  rating: number;
-  poster: string;
-  plot: string;
+export interface IRating {
+  Source: string;
+  Value: string;
 }
 
-export interface IMovies {
-  movies: IMovie[];
+export interface IMovie {
+  Title: string;
+  Year: number;
+  Rated: string;
+  Released: string;
+  Runtime: string;
+  Genre: string;
+  Director: string;
+  Writer: string;
+  Actors: string;
+  Plot: string;
+  Language: string;
+  Country: string;
+  Awards: string;
+  Poster: string;
+  Ratings: IRating[];
+  Metascore: number;
+  imdbRating: number;
+  imdbVotes: string | number;
+  imdbID: string;
+  Type: string;
+  DVD: string;
+  BoxOffice: string;
+  Production: string;
+  Response: string;
 }
